@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOEUNZ STORE | Game Top Up</title>
+
+  <!-- Khmer + English fonts. Internet is needed for Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================
+       SOEUNZ STORE - CHANGE YOUR COLORS AND FONTS HERE
+    ====================================================== */
+    :root {
+      --primary: #0878e8;
+      --primary-dark: #075bbb;
+      --primary-light: #d9edff;
+      --page-bg: #eaf4ff;
+      --card-bg: #ffffff;
+      --text: #153453;
+      --muted: #71869b;
+      --green: #17b978;
+      --yellow: #ffd45c;
+      --font-khmer: "Kantumruy Pro", "Khmer OS", sans-serif;
+      --font-english: "Nunito", Arial, sans-serif;
+      --radius: 17px;
+      --shadow: 0 4px 14px rgba(15, 91, 166, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: var(--font-khmer);
+      font-size: 14px;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    /* Website is mobile-first, like the phone layout in your video */
+    .site {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #f5faff;
+      overflow: hidden;
+      box-shadow: 0 0 28px rgba(0, 45, 100, .10);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      min-height: 58px;
+      padding: 8px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #fff;
+      background: var(--primary);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-logo {
+      width: 35px; height: 35px; flex: 0 0 35px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      color: var(--primary);
+      background: #fff;
+      font-size: 19px;
+      font-weight: 900;
+    }
+    .brand-name {
+      font-family: var(--font-english);
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: .3px;
+      white-space: nowrap;
+    }
+    .contact-btn {
+      border: 0;
+      border-radius: 30px;
+      padding: 8px 11px;
+      color: #fff;
+      background: #25a9e8;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    main { padding: 10px; }
+    .hero {
+      min-height: 158px;
+      padding: 15px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 2px solid #fff;
+      border-radius: var(--radius);
+      color: #fff;
+      background:
+        radial-gradient(circle at 83% 25%, rgba(255,255,255,.32) 0 7%, transparent 7.5%),
+        radial-gradient(circle at 72% 80%, rgba(255,255,255,.20) 0 10%, transparent 10.5%),
+        linear-gradient(125deg, #075bbb, #078cf0 58%, #71c8ff);
+    }
+    .hero::before {
+      content: "✦  ✧  ✦";
+      position: absolute;
+      top: 8px; right: 12px;
+      font-size: 24px;
+      color: rgba(255,255,255,.45);
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 70%; }
+    .hero h1 { margin: 0 0 7px; font-size: 19px; line-height: 1.35; font-weight: 800; }
+    .hero p { margin: 0; font-size: 11px; line-height: 1.7; color: #eaf6ff; }
+    .hero-label {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 11px;
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 30px;
+      background: rgba(255,255,255,.18);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .hero-art { position: relative; z-index: 1; font-size: 60px; filter: drop-shadow(0 5px 5px #003b7655); }
+
+    .quick-info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .quick-item {
+      min-height: 44px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px;
+      border-radius: 30px;
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      font-size: 11px; font-weight: 700;
+    }
+    .quick-icon {
+      width: 27px; height: 27px; flex: 0 0 27px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      color: #a87800; background: #fff1bd;
+    }
+    .quick-item:nth-child(2) .quick-icon { color: #0b9c65; background: #d9f8e9; }
+
+    .notice {
+      display: flex; align-items: center; gap: 9px;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .notice-icon {
+      width: 31px; height: 31px; flex: 0 0 31px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      color: #fff; background: var(--primary);
+      font-size: 14px;
+    }
+    .notice-copy { flex: 1; min-width: 0; }
+    .notice-copy b { display: block; font-size: 11px; }
+    .notice-copy small { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; }
+    .small-btn {
+      border: 0; border-radius: 30px;
+      padding: 7px 11px;
+      color: #fff; background: var(--primary);
+      font-size: 10px; font-weight: 800;
+    }
+
+    .section-heading {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 17px 2px 9px;
+    }
+    .section-heading h2 { margin: 0; font-size: 14px; font-weight: 800; }
+    .section-heading span { color: var(--muted); font: 800 10px var(--font-english); }
+
+    .game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .game-card {
+      min-width: 0;
+      padding: 6px;
+      text-align: center;
+      border: 1px solid #c7e3fb;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      transition: transform .18s, border-color .18s;
+    }
+    .game-card:active { transform: scale(.97); }
+ .game-picture {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.game-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+}
+    /* To use your own game picture, add:
+       <img src="images/freefire.jpg" alt="Free Fire"> inside .game-picture
+       and keep the CSS rule below. */
+    .game-picture img { width: 100%; height: 100%; object-fit: cover; }
+    .game-card h3 {
+      margin: 7px 0 3px;
+      overflow: hidden;
+      color: var(--text);
+      font: 900 10px var(--font-english);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .game-card p { min-height: 14px; margin: 0; color: var(--muted); font-size: 9px; }
+    .game-card button {
+      width: 100%; margin-top: 7px; padding: 7px 2px;
+      border: 0; border-radius: 20px;
+      color: #fff; background: var(--primary);
+      font-size: 10px; font-weight: 800;
+    }
+
+    .promo {
+      margin: 13px 0;
+      padding: 13px;
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(110deg, var(--primary-dark), #168fe9);
+    }
+    .promo b { font-size: 13px; }
+    .promo p { margin: 5px 0 0; font-size: 10px; line-height: 1.7; color: #eaf6ff; }
+
+    /* Order screen */
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .back-btn {
+      margin: 2px 0 10px;
+      padding: 8px 12px;
+      border: 0; border-radius: 25px;
+      color: var(--primary-dark); background: var(--primary-light);
+      font-weight: 800; font-size: 11px;
+    }
+    .selected-game {
+      display: flex; align-items: center; gap: 11px;
+      padding: 11px; margin-bottom: 10px;
+      border-radius: 15px; background: #fff; box-shadow: var(--shadow);
+    }
+    .selected-game .game-picture { width: 62px; height: 62px; flex: 0 0 62px; }
+    .selected-game h2 { margin: 0 0 4px; font-size: 15px; font-family: var(--font-english); }
+    .selected-game p { margin: 0; color: var(--muted); font-size: 10px; }
+    .panel { margin: 9px 0; padding: 12px; border-radius: 15px; background: #fff; box-shadow: var(--shadow); }
+    .panel h3 { margin: 0 0 10px; font-size: 12px; }
+    .field-label { display: block; margin: 8px 0 5px; font-size: 11px; font-weight: 700; }
+    input[type="text"] {
+      width: 100%; padding: 10px 11px;
+      border: 1px solid #c8e2f8; border-radius: 10px;
+      outline: none; color: var(--text); background: #f8fcff;
+    }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px #0878e81c; }
+    .package-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .package {
+      padding: 10px 6px;
+      border: 1px solid #c8e2f8; border-radius: 11px;
+      color: var(--text); background: #f8fcff; text-align: center;
+    }
+    .package strong { display: block; font: 900 12px var(--font-english); }
+    .package small { display: block; margin-top: 4px; color: var(--primary-dark); font: 800 11px var(--font-english); }
+    .package.selected { border: 2px solid var(--primary); background: var(--primary-light); }
+    .payment-option {
+      display: flex; align-items: center; gap: 9px;
+      margin: 7px 0; padding: 10px;
+      border: 1px solid #c8e2f8; border-radius: 11px;
+      font-size: 11px; font-weight: 700;
+    }
+    .payment-option input { accent-color: var(--primary); }
+    .summary-row { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0; font-size: 11px; }
+    .summary-row strong { text-align: right; }
+    .order-btn {
+      width: 100%; margin-top: 9px; padding: 12px;
+      border: 0; border-radius: 11px;
+      color: #fff; background: var(--primary);
+      font-weight: 900;
+    }
+    .footer { padding: 19px 10px; color: var(--muted); text-align: center; font-size: 10px; }
+    .toast {
+      position: fixed; z-index: 50; bottom: 20px; left: 50%;
+      display: none; max-width: 90%; transform: translateX(-50%);
+      padding: 10px 15px; border-radius: 30px;
+      color: #fff; background: #16324d;
+      text-align: center; font-size: 11px;
+    }
+
+    @media (min-width: 700px) {
+      body { padding: 20px 0; }
+      .site { border-radius: 22px; min-height: calc(100vh - 40px); }
+    }
+    .diamond-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.package-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+  </style>
+</head>
+
+<body>
+<div class="site">
+  <header class="topbar">
+    <div class="brand">
+      <!-- Replace this emoji with your own logo image if you have one -->
+      <div class="brand-logo">S</div>
+      <div class="brand-name">SOEUNZ STORE</div>
+    </div>
+    <button class="contact-btn" onclick="showToast('ដាក់ Telegram របស់អ្នកនៅទីនេះ')">✈ Telegram</button>
+  </header>
+
+  <main>
+    <!-- HOME SCREEN -->
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>សូមស្វាគមន៍មកកាន់ SOEUNZ STORE</h1>
+          <p>GAME TOP UP • រហ័ស • ងាយស្រួល • ទុកចិត្តបាន</p>
+          <span class="hero-label">💎 Top Up Your Favorite Games</span>
+        </div>
+        <div class="hero-art">🎮</div>
+      </div>
+
+      <div class="quick-info">
+        <div class="quick-item"><span class="quick-icon">⚡</span> បញ្ចូលរហ័ស</div>
+        <div class="quick-item"><span class="quick-icon">✓</span> សេវាកម្មទុកចិត្តបាន</div>
+      </div>
+
+      <div class="notice">
+        <div class="notice-icon">📢</div>
+        <div class="notice-copy">
+          <b>សេចក្តីជូនដំណឹង</b>
+          <small>សូមពិនិត្យ Player ID ឱ្យបានត្រឹមត្រូវ មុនបញ្ជាទិញ។</small>
+        </div>
+        <button class="small-btn" onclick="showToast('សូមទាក់ទង Admin សម្រាប់ព័ត៌មាន')">ព័ត៌មាន</button>
+      </div>
+
+      <div class="notice">
+        <div class="notice-icon">💎</div>
+        <div class="notice-copy">
+          <b>SOEUNZ STORE - GAME TOP UP</b>
+          <small>ជ្រើសរើសហ្គេមដែលអ្នកចង់បញ្ចូលពេជ្រ ឬ Coins។</small>
+        </div>
+        <button class="small-btn" onclick="document.getElementById('gamesTitle').scrollIntoView({behavior:'smooth'})">មើលហ្គេម</button>
+      </div>
+
+      <div class="section-heading" id="gamesTitle">
+        <h2>🎮 ជ្រើសរើសហ្គេម</h2>
+        <span>GAME LIST</span>
+      </div>
+
+      <div class="game-grid" id="gameGrid"></div>
+
+      <div class="promo">
+        <b>🎁 SOEUNZ STORE</b>
+        <p>ជ្រើសរើសហ្គេម → ជ្រើសរើស Package → បញ្ចូល Player ID → ពិនិត្យការបញ្ជាទិញ។</p>
+      </div>
+    </section>
+
+    <!-- GAME ORDER SCREEN -->
+    <section id="orderScreen" class="screen">
+      <button class="back-btn" onclick="goHome()">← ត្រឡប់ទៅទំព័រដើម</button>
+
+      <div class="selected-game">
+        <div class="game-picture" id="selectedIcon">🎮</div>
+        <div>
+          <h2 id="selectedName">GAME NAME</h2>
+          <p>ជ្រើសរើស Package ដែលអ្នកចង់ទិញ</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>① ព័ត៌មានគណនីហ្គេម</h3>
+        <label class="field-label" for="playerId">Player ID</label>
+        <input type="text" id="playerId" placeholder="បញ្ចូល Player ID របស់អ្នក">
+        <div id="serverArea" style="display:none">
+          <label class="field-label" for="serverId">Server ID</label>
+          <input type="text" id="serverId" placeholder="បញ្ចូល Server ID">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>② ជ្រើសរើស Package</h3>
+        <div class="package-grid" id="packageGrid"></div>
+      </div>
+
+      <div class="panel">
+        <h3>③ ជ្រើសរើសការទូទាត់</h3>
+        <label class="payment-option"><input type="radio" name="payment" value="ABA KHQR" checked> 🏦 ABA KHQR</label>
+        <label class="payment-option"><input type="radio" name="payment" value="Other"> 💳 វិធីបង់ប្រាក់ផ្សេងៗ</label>
+      </div>
+
+      <div class="panel">
+        <h3>សង្ខេបការបញ្ជាទិញ</h3>
+        <div class="summary-row"><span>ហ្គេម</span><strong id="summaryGame">-</strong></div>
+        <div class="summary-row"><span>Package</span><strong id="summaryPackage">មិនទាន់ជ្រើសរើស</strong></div>
+        <div class="summary-row"><span>តម្លៃ</span><strong id="summaryPrice">$0.00</strong></div>
+        <button class="order-btn" onclick="submitDemoOrder()">បញ្ជាទិញឥឡូវនេះ</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 SOEUNZ STORE • All Rights Reserved</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  /* =====================================================
+     EDIT GAME NAMES, ICONS AND PACKAGES HERE
+     You can change the prices to your own prices.
+  ====================================================== */
+  const games = [
+    {
+      id: "freefire",
+      name: "FREE FIRE",
+      icon: "🔥",
+      image: "images/freefire.jpg",
+      subtitle: "Diamonds Top Up",
+      packages: [
+        ["100 Diamonds", "0.98"], ["310 Diamonds", "2.95"],
+        ["520 Diamonds", "3.80"], ["1060 Diamonds", "7.50"],
+        ["2180 Diamonds", "15.00"], ["5600 Diamonds", "37.00"]
+      ]
+    },
+    {
+      id: "ml",
+      name: "MOBILE LEGENDS",
+      icon: "⚔️",
+      image: "images/mobilelegends.png",
+      subtitle: "Diamonds Top Up",
+      packages: [
+        ["86 Diamonds", "1.70"], ["172 Diamonds", "3.30"],
+        ["257 Diamonds", "4.90"], ["344 Diamonds", "6.50"],
+        ["706 Diamonds", "13.00"], ["1412 Diamonds", "25.00"]
+      ]
+    },
+    {
+      id: "bloodstrike",
+      name: "BLOOD STRIKE",
+      icon: "🩸",
+      image: "images/bloodstrike.jpg",
+      subtitle: "Gold Top Up",
+      packages: [
+        ["100 Gold", "0.99"], ["300 Gold", "2.99"],
+        ["600 Gold", "5.99"], ["1200 Gold", "11.99"]
+      ]
+    },
+    {
+      id: "pubg",
+      name: "PUBG MOBILE",
+      icon: "🪂",
+      image: "images/pubg.jpg",
+      subtitle: "UC Top Up",
+      packages: [
+        ["Small Package", "1.00"], ["Medium Package", "5.00"],
+        ["Large Package", "10.00"]
+      ]
+    },
+    {
+      id: "roshariki",
+      name: "ROS HARIKI",
+      icon: "🎯",
+         image: "images/roshariki.jpg",
+      subtitle: "Diamonds Top Up",
+      packages: [
+        ["60 UC", "0.99"], ["325 UC", "4.99"],
+        ["660 UC", "9.99"], ["1800 UC", "24.99"],
+        ["3850 UC", "49.99"], ["8100 UC", "99.99"]
+      ]
+    },
+    {
+      id: "rosangkor",
+      name: "ROS ANGKOR",
+      icon: "🎮",
+      image: "images/rosangkor.jpg",
+      subtitle: "Diamonds Top Up",
+      packages: [
+        ["Package 1", "1.00"], ["Package 2", "5.00"]
+      ]
+    }
+  ];
+
+  let selectedGame = null;
+  let selectedPackage = null;
+
+  function renderGames() {
+    const grid = document.getElementById("gameGrid");
+    grid.innerHTML = games.map(game => `
+      <article class="game-card">
+        <div class="game-picture">
+  <img
+    src="${game.image}"
+    alt="${game.name}"
+    style="width:100%; height:100%; object-fit:contain; display:block;"
+  >
+</div>
+        <h3>${game.name}</h3>
+        <p>${game.subtitle}</p>
+        <button onclick="openGame('${game.id}')">ជ្រើសរើស</button>
+      </article>
+    `).join("");
+  }
+
+  function openGame(gameId) {
+    selectedGame = games.find(game => game.id === gameId);
+    selectedPackage = null;
+
+    document.getElementById("homeScreen").classList.remove("active");
+    document.getElementById("orderScreen").classList.add("active");
+    document.getElementById("selectedName").textContent = selectedGame.name;
+    document.getElementById("selectedIcon").textContent = selectedGame.icon;
+    document.getElementById("summaryGame").textContent = selectedGame.name;
+
+    // Mobile Legends requires Player ID + Server ID.
+    document.getElementById("serverArea").style.display =
+      gameId === "ml" ? "block" : "none";
+
+    document.getElementById("playerId").value = "";
+    document.getElementById("serverId").value = "";
+
+    document.getElementById("packageGrid").innerHTML =
+      selectedGame.packages.map((item, index) => `
+        <button class="package" onclick="choosePackage(${index})">
+  <div class="package-info">
+    <img src="images/diamond.png" class="diamond-icon">
+    <div>
+      <strong>${item[0]}</strong>
+      <small>${item[1]}</small>
+    </div>
+  </div>
+</button>
+      `).join("");
+
+    updateSummary();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function choosePackage(index) {
+    selectedPackage = selectedGame.packages[index];
+    document.querySelectorAll(".package").forEach((button, i) => {
+      button.classList.toggle("selected", i === index);
+    });
+    updateSummary();
+  }
+
+  function updateSummary() {
+    document.getElementById("summaryPackage").textContent =
+      selectedPackage ? selectedPackage[0] : "មិនទាន់ជ្រើសរើស";
+    document.getElementById("summaryPrice").textContent =
+      selectedPackage ? "$" + selectedPackage[1] : "$0.00";
+  }
+
+  function goHome() {
+    document.getElementById("orderScreen").classList.remove("active");
+    document.getElementById("homeScreen").classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function submitDemoOrder() {
+    const playerId = document.getElementById("playerId").value.trim();
+    const serverId = document.getElementById("serverId").value.trim();
+
+    if (!playerId) {
+      showToast("សូមបញ្ចូល Player ID ជាមុនសិន។");
+      return;
+    }
+    if (selectedGame.id === "ml" && !serverId) {
+      showToast("សូមបញ្ចូល Server ID ផងដែរ។");
+      return;
+    }
+    if (!selectedPackage) {
+      showToast("សូមជ្រើសរើស Package មួយ។");
+      return;
+    }
+
+    // Demo only: no real payment or order is sent.
+    showToast("ការសាកល្បងបានជោគជ័យ! ត្រូវភ្ជាប់ Backend ដើម្បីទទួល Order ពិត។");
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.style.display = "block";
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+      toast.style.display = "none";
+    }, 3000);
+  }
+
+  renderGames();
+</script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Member Account | SOEUNZ TOP-UP</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 20%,#292052,transparent 38%),
+    radial-gradient(circle at 90% 85%,#102d42,transparent 35%),
+    #090914;
+  color: #f8fafc;
+  font-family: Arial,sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  background: rgba(19,19,39,.96);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 22px;
+  box-shadow: 0 20px 80px rgba(0,0,0,.4);
+}
+
+.logo {
+  text-align: center;
+  font-size: 25px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.logo span {
+  color: #a78bfa;
+}
+
+.subtitle {
+  text-align: center;
+  color: #9696b5;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  background: #0b0b19;
+  border-radius: 11px;
+  margin-bottom: 24px;
+}
+
+.tabs button {
+  border: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: transparent;
+  color: #9999b8;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  color: white;
+  background: #7c3aed;
+}
+
+.form-title {
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.form-description {
+  color: #9696b5;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  color: #c4c4d8;
+  font-size: 12px;
+  margin: 15px 0 7px;
+}
+
+input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  background: #0b0b19;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 9px;
+  color: white;
+  outline: none;
+}
+
+input:focus {
+  border-color: #8b5cf6;
+}
+
+.submit {
+  width: 100%;
+  padding: 14px;
+  margin-top: 24px;
+  background: linear-gradient(120deg,#7c3aed,#a855f7);
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.message {
+  display: none;
+  padding: 12px;
+  border-radius: 9px;
+  margin-bottom: 15px;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.message.show {
+  display: block;
+}
+
+.message.error {
+  background: rgba(239,68,68,.12);
+  color: #fca5a5;
+}
+
+.message.success {
+  background: rgba(34,197,94,.12);
+  color: #86efac;
+}
+
+.form-footer {
+  text-align: center;
+  margin-top: 23px;
+  font-size: 12px;
+  color: #9696b5;
+}
+
+a {
+  color: #a78bfa;
+  text-decoration: none;
+}
+
+.home-link {
+  display: block;
+  text-align: center;
+  margin-top: 22px;
+  font-size: 12px;
+  color: #9696b5;
+}
+
+.account-info {
+  background: #0b0b19;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 20px 0;
+  line-height: 2;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.hidden {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+  <div class="logo">
+    SOEUNZ <span>TOP-UP.</span>
+  </div>
+
+  <p class="subtitle">YOUR GAMING. YOUR WORLD. YOUR EXPERIENCE.</p>
+
+  <!-- AUTHENTICATION -->
+
+  <div id="authArea">
+
+    <div class="tabs">
+      <button id="loginTab" class="active"
+        type="button" onclick="switchTab('login')">
+        Login
+      </button>
+
+      <button id="registerTab"
+        type="button" onclick="switchTab('register')">
+        Register
+      </button>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <!-- LOGIN -->
+
+    <form id="loginForm">
+
+      <h2 class="form-title">Welcome Back</h2>
+
+      <p class="form-description">
+        Sign in to your SOEUNZ TOP-UP account.
+      </p>
+
+      <label for="loginIdentifier">Username or Email</label>
+      <input id="loginIdentifier"
+        type="text"
+        autocomplete="username"
+        placeholder="Enter username or email"
+        maxlength="254"
+        required>
+
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Enter your password"
+        maxlength="128"
+        required>
+
+      <button class="submit" type="submit">
+        Login to Account →
+      </button>
+
+    </form>
+
+    <!-- REGISTER -->
+
+    <form id="registerForm" class="hidden">
+
+      <h2 class="form-title">Create Account</h2>
+
+      <p class="form-description">
+        Join SOEUNZ TOP-UP today.
+      </p>
+
+      <label for="regUsername">Username</label>
+      <input id="regUsername"
+        type="text"
+        autocomplete="username"
+        placeholder="3-24 letters, numbers or _"
+        minlength="3"
+        maxlength="24"
+        pattern="[A-Za-z0-9_]{3,24}"
+        required>
+
+      <label for="regEmail">Email Address</label>
+      <input id="regEmail"
+        type="email"
+        autocomplete="email"
+        placeholder="Enter your email"
+        maxlength="254"
+        required>
+
+      <label for="regPassword">Password</label>
+      <input id="regPassword"
+        type="password"
+        autocomplete="new-password"
+        placeholder="Minimum 10 characters"
+        minlength="10"
+        maxlength="128"
+        required>
+
+      <label for="regConfirm">Confirm Password</label>
+      <input id="regConfirm"
+        type="password"
+        autocomplete="new-password"
+        placeholder="Enter password again"
+        minlength="10"
+        maxlength="128"
+        required>
+
+      <button class="submit" type="submit">
+        Create My Account →
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- MEMBER PROFILE -->
+
+  <div id="profileArea" class="hidden">
+
+    <h2 class="form-title">Welcome, <span id="memberName"></span>!</h2>
+
+    <p class="form-description">
+      Your member account is active.
+    </p>
+
+    <div class="account-info">
+      <div>Member ID: <strong id="memberId"></strong></div>
+      <div>Username: <strong id="profileUsername"></strong></div>
+      <div>Email: <strong id="profileEmail"></strong></div>
+      <div>Joined: <strong id="profileDate"></strong></div>
+    </div>
+
+    <button class="submit" id="logoutButton" type="button">
+      Logout
+    </button>
+
+  </div>
+
+  <a class="home-link" href="/">
+    ← Back to SOEUNZ TOP-UP Homepage
+  </a>
+
+</main>
+
+<script>
+
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const messageBox = document.getElementById("message");
+
+function showMessage(message,type="error") {
+  messageBox.textContent = message;
+  messageBox.className = "message show " + type;
+}
+
+function switchTab(tab) {
+
+  messageBox.className = "message";
+
+  const isLogin = tab === "login";
+
+  loginForm.classList.toggle("hidden",!isLogin);
+  registerForm.classList.toggle("hidden",isLogin);
+
+  document.getElementById("loginTab")
+    .classList.toggle("active",isLogin);
+
+  document.getElementById("registerTab")
+    .classList.toggle("active",!isLogin);
+}
+
+async function apiRequest(url,data) {
+
+  const response = await fetch(url,{
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    credentials: "same-origin",
+    body: JSON.stringify(data)
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Request failed.");
+  }
+
+  return result;
+}
+
+// LOGIN
+
+loginForm.addEventListener("submit",async event => {
+
+  event.preventDefault();
+
+  const button = loginForm.querySelector("button");
+  button.disabled = true;
+
+  try {
+
+    const result = await apiRequest("/api/login",{
+      identifier: document.getElementById("loginIdentifier").value,
+      password: document.getElementById("loginPassword").value
+    });
+
+    showProfile(result.member);
+
+  } catch(error) {
+
+    showMessage(error.message);
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+
+// REGISTER
+
+registerForm.addEventListener("submit",async event => {
+
+  event.preventDefault();
+
+  const password =
+    document.getElementById("regPassword").value;
+
+  const confirm =
+    document.getElementById("regConfirm").value;
+
+  if (password !== confirm) {
+    showMessage("Passwords do not match.");
+    return;
+  }
+
+  const button = registerForm.querySelector("button");
+  button.disabled = true;
+
+  try {
+
+    const result = await apiRequest("/api/register",{
+
+      username:
+        document.getElementById("regUsername").value,
+
+      email:
+        document.getElementById("regEmail").value,
+
+      password: password,
+
+      confirm_password: confirm
+
+    });
+
+    showProfile(result.member);
+
+  } catch(error) {
+
+    showMessage(error.message);
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+
+// MEMBER PROFILE
+
+function showProfile(member) {
+
+  document.getElementById("authArea")
+    .classList.add("hidden");
+
+  document.getElementById("profileArea")
+    .classList.remove("hidden");
+
+  document.getElementById("memberName").textContent =
+    member.username;
+
+  document.getElementById("memberId").textContent =
+    member.id;
+
+  document.getElementById("profileUsername").textContent =
+    member.username;
+
+  document.getElementById("profileEmail").textContent =
+    member.email;
+
+  document.getElementById("profileDate").textContent =
+    member.created_at;
+}
+
+// LOGOUT
+
+document.getElementById("logoutButton")
+  .addEventListener("click",async () => {
+
+    const button = document.getElementById("logoutButton");
+    button.disabled = true;
+
+    try {
+
+      await fetch("/api/logout",{
+        method: "POST",
+        credentials: "same-origin"
+      });
+
+      location.reload();
+
+    } catch(error) {
+
+      alert("Unable to logout. Please try again.");
+
+      button.disabled = false;
+
+    }
+
+  });
+
+// RESTORE LOGIN SESSION
+
+async function checkSession() {
+
+  try {
+
+    const response = await fetch("/api/me",{
+      credentials: "same-origin"
+    });
+
+    const result = await response.json();
+
+    if (result.authenticated) {
+      showProfile(result.member);
+    }
+
+  } catch(error) {
+
+    console.error("Session check failed.");
+
+  }
+
+}
+
+checkSession();
+
+</script>
+
+</body>
+</html>
